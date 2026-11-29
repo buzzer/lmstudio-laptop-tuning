@@ -30,6 +30,16 @@ The final run was repeated on AC power with "Best performance". Raw numbers: `re
 
 ## Results
 
+Power mode comparison after tuning (prefill / generation tok/s):
+
+| Model | Battery, efficiency | AC, efficiency | AC, balanced | AC, best performance |
+|---|---|---|---|---|
+| Qwen3-Coder 30B-A3B | 175 / 22.7 | 216 / 24.7 | 203 / 25.1 | 240 / 25.2 |
+| gpt-oss-20b | 216 / 18.9 | 321 / 20.6 | 284 / 21.2 | 321 / 21.2 |
+| Gemma 4 E4B | 213 / 15.1 | 298 / 18.7 | 301 / 18.5 | 299 / 18.9 |
+
+Tuning before/after:
+
 | Model | Before (battery) | After (battery) | After (AC, best performance) |
 |---|---|---|---|
 | Qwen3-Coder 30B-A3B | 91 prefill / 13.1 gen tok/s, 4.3 GB RAM free | 175 / 22.7 tok/s, 6.0 GB free | **240 / 25.2 tok/s** |
@@ -56,7 +66,9 @@ The final run was repeated on AC power with "Best performance". Raw numbers: `re
 - Keep GPU offload on: the 680M beats the 8 CPU cores even though they share memory bandwidth.
 - Physical batch size matters a lot for prefill; 512 was the sweet spot for the larger models.
 - For MoE models that spill into shared GPU memory, a q8_0 KV cache **on the GPU** is both faster and smaller.
-- Plug in and use "Best performance": +37–48 % prefill, +10–25 % generation over battery/efficiency mode.
+- Plug in: AC power gives +23–48 % prefill and +9–25 % generation over battery. On AC, the Windows power
+  mode (efficiency / balanced / best performance) changes little: generation is within ~3 %, prefill varies
+  up to ~18 % with best performance ahead, mostly within run-to-run noise.
 
 ## Cleanup done
 
