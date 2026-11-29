@@ -30,6 +30,12 @@ The final run was repeated on AC power with "Best performance". Raw numbers: `re
 
 ## Results
 
+![Tuning before/after on battery](results/chart-tuning.png)
+
+![Power modes after tuning](results/chart-power-modes.png)
+
+Charts are generated from `results/benchmarks.csv` with `python3 scripts/make_charts.py` (needs matplotlib).
+
 Power mode comparison after tuning (prefill / generation tok/s):
 
 | Model | Battery, efficiency | AC, efficiency | AC, balanced | AC, best performance |
