@@ -1,0 +1,77 @@
+# LM Studio performance tuning on a Ryzen 6900HX / Radeon 680M laptop
+
+Measured tuning of LM Studio load settings for local models on an AMD laptop with
+integrated graphics (UMA). Every change was benchmarked before being kept.
+Session date: 2026-11-29. Notes are in German where they came from the session (`PROMPT.md`).
+
+## Hardware and software
+
+| | |
+|---|---|
+| CPU | AMD Ryzen 9 6900HX, 8 cores / 16 threads |
+| GPU | AMD Radeon 680M (iGPU), 8 GB UMA frame buffer |
+| RAM | 32 GB DDR5-5600 (23.7 GB visible to Windows) |
+| OS | Windows 11 Pro |
+| Runtime | LM Studio, llama.cpp Vulkan 2.83.0 |
+
+Models: Gemma 4 E4B (Q4_K_M), gpt-oss-20b (MXFP4), Qwen3-Coder-30B-A3B-Instruct (UD-Q4_K_XL).
+
+## Method
+
+`scripts/bench.ps1` unloads everything, loads the model with its saved defaults (`lms load`),
+sends a warm-up request, then two requests with a ~1,300-token prompt and up to 200 output
+tokens via `/api/v0/chat/completions`. A random nonce at the start of the prompt defeats the
+prompt cache. It reports time to first token, prompt (prefill) tok/s, generation tok/s and RAM/GPU
+memory deltas. `scripts/setcfg.ps1` edits a per-model default config
+(`~/.lmstudio/.internal/user-concrete-model-default-config/...`); LM Studio picks the change up on the next load.
+
+All tuning runs were done on battery with Windows power mode "Best power efficiency".
+The final run was repeated on AC power with "Best performance". Raw numbers: `results/benchmarks.csv`.
+
+## Results
+
+| Model | Before (battery) | After (battery) | After (AC, best performance) |
+|---|---|---|---|
+| Qwen3-Coder 30B-A3B | 91 prefill / 13.1 gen tok/s, 4.3 GB RAM free | 175 / 22.7 tok/s, 6.0 GB free | **240 / 25.2 tok/s** |
+| gpt-oss-20b | 183 / 19.1 tok/s | ~216 / 18.7–19.0 tok/s | **321 / 21.2 tok/s** |
+| Gemma 4 E4B | 213 / 15.1 tok/s | unchanged | **299 / 18.9 tok/s** |
+
+## Changes kept (`configs/before` → `configs/after`)
+
+- **Qwen3-Coder:** physical batch size 128 → 512; KV cache quantized to q8_0 (K and V);
+  KV cache offloaded to GPU. Biggest win: +73 % generation, +92 % prefill, ~1.6 GB less RAM.
+- **gpt-oss-20b:** physical batch size 256 → 512 (+~18 % prefill).
+- **Gemma 4 E4B:** no change; the existing settings were already best.
+
+## Tried and rejected
+
+- Batch size 1024: slower or no gain for all models.
+- gpt-oss KV q8_0: saves 0.6 GB but −10 % generation, −15 % prefill.
+- Qwen3-Coder KV f16 on GPU: fails to load (out of memory).
+- Qwen3-Coder KV q8_0 kept on CPU: saves memory but −16 % generation.
+- Gemma CPU-only: −27 % generation, twice the RAM.
+
+## Takeaways for UMA iGPUs
+
+- Keep GPU offload on: the 680M beats the 8 CPU cores even though they share memory bandwidth.
+- Physical batch size matters a lot for prefill; 512 was the sweet spot for the larger models.
+- For MoE models that spill into shared GPU memory, a q8_0 KV cache **on the GPU** is both faster and smaller.
+- Plug in and use "Best performance": +37–48 % prefill, +10–25 % generation over battery/efficiency mode.
+
+## Cleanup done
+
+- Removed outdated runtimes: CUDA 2.67.0 (no NVIDIA GPU), CPU 2.67.0/2.82.0, Vulkan 2.67.0/2.80.1/2.81.0.
+  Kept Vulkan 2.83.0 (active), Vulkan 2.82.0 (rollback), CPU 2.83.0 (fallback).
+- Removed default configs of models that were no longer installed.
+
+## Applying / reverting
+
+Copy a file from `configs/after/` over the matching per-model file under
+`%USERPROFILE%\.lmstudio\.internal\user-concrete-model-default-config\` (the paths are in the table below)
+and reload the model. To revert, use `configs/before/`.
+
+| File | Path under `user-concrete-model-default-config` |
+|---|---|
+| gemma-4-e4b.json | `google\gemma-4-e4b.json` |
+| gpt-oss-20b.json | `openai\gpt-oss-20b.json` |
+| qwen3-coder-30b-a3b-instruct.json | `unsloth\Qwen3-Coder-30B-A3B-Instruct-GGUF\Qwen3-Coder-30B-A3B-Instruct-UD-Q4_K_XL.gguf.json` |
