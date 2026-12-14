@@ -76,6 +76,28 @@ Tuning before/after:
   mode (efficiency / balanced / best performance) changes little: generation is within ~3 %, prefill varies
   up to ~18 % with best performance ahead, mostly within run-to-run noise.
 
+## Added 2026-12-14: Qwen3-30B-A3B-Instruct-2507 (Q4_K_M)
+
+Measured on battery ("Best power efficiency"), llama.cpp Vulkan **2.86.1** (newer than the runs above, so
+not directly comparable with them), right after a reboot. Short prompt = ~1,300 tokens.
+
+| Short prompt | LM Studio default (ctx 8k) | Tuned (ctx 16k) |
+|---|---|---|
+| Prefill | 169 tok/s | 170-213 tok/s |
+| Generation | 13 tok/s | **22-24 tok/s** |
+| RAM free while loaded | 0.3 GB | 5.6-7.5 GB |
+
+Kept (`configs/after/qwen3-30b-a3b-2507.json`): context 16k, full GPU offload, KV cache q8_0 on GPU, batch 512.
+
+- 24k also works and is as fast on short prompts, but slower on a 13.5k-token prompt (80 vs 126 tok/s prefill).
+- 28k fails during inference and 32k fails to load with the KV cache on GPU: this model is larger than
+  Qwen3-Coder UD-Q4_K_XL, so the Coder's 32k setting does not carry over.
+- 32k with the KV cache on CPU works but halves generation speed (11.7 tok/s).
+- f16 KV cache fails during inference; batch 256 and 1024 are slower than 512.
+
+The sweep script is `scripts/sweep_qwen3_2507.ps1`. Copy the config to
+`user-concrete-model-default-config\qwen\qwen3-30b-a3b-2507.json`; delete that file to return to the defaults.
+
 ## Cleanup done
 
 - Removed outdated runtimes: CUDA 2.67.0 (no NVIDIA GPU), CPU 2.67.0/2.82.0, Vulkan 2.67.0/2.80.1/2.81.0.

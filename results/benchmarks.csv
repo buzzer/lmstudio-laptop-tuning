@@ -25,3 +25,17 @@ qwen3-coder-30b-a3b,final,AC/efficiency,1295,5.99,216,24.7,11.45,7.17,11.12,6.18
 gemma-4-e4b,final,AC/balanced,1301,4.33,301,18.5,3.33,4.80,0.80,14.41,
 gpt-oss-20b,final,AC/balanced,1296,4.56,284,21.2,6.57,7.08,5.93,11.13,
 qwen3-coder-30b-a3b,final,AC/balanced,1294,6.38,203,25.1,11.44,7.32,11.14,5.98,
+qwen3-30b-a3b-2507,baseline (LM Studio default ctx8k),battery/efficiency,1295,7.6,169,13.0,15.6,,,0.3,
+qwen3-30b-a3b-2507,pbs512 kv q8_0 on GPU ctx32k,battery/efficiency,,,,,,,,,load failed (out of memory)
+qwen3-30b-a3b-2507,pbs256 kv q8_0 on GPU ctx32k,battery/efficiency,,,,,,,,,load failed (out of memory)
+qwen3-30b-a3b-2507,pbs512 kv q8_0 on CPU ctx32k,battery/efficiency,1295,5.6,230,11.7,11.4,,,6.6,
+qwen3-30b-a3b-2507,pbs512 kv q8_0 on GPU ctx28k,battery/efficiency,,,,,,,,,inference failed (out of memory)
+qwen3-30b-a3b-2507,pbs512 kv q8_0 on GPU ctx24k,battery/efficiency,1294,5.7,227,24.1,11.2,,,6.4,
+qwen3-30b-a3b-2507,pbs512 kv q8_0 on GPU ctx16k,battery/efficiency,1294,6.1,213,24.0,11.3,,,7.5,
+qwen3-30b-a3b-2507,pbs256 kv q8_0 on GPU ctx16k,battery/efficiency,1293,10.4,124,17.6,11.2,,,7.4,
+qwen3-30b-a3b-2507,pbs1024 ebs1024 kv q8_0 on GPU ctx16k,battery/efficiency,1294,7.1,181,22.5,11.3,,,7.4,
+qwen3-30b-a3b-2507,pbs512 kv f16 on GPU ctx16k,battery/efficiency,,,,,,,,,inference failed (out of memory)
+qwen3-30b-a3b-2507,final (confirm) ctx16k,battery/efficiency,1294,7.6,170,22.0,10.7,,,5.6,chosen
+qwen3-30b-a3b-2507,long prompt ctx16k,battery/efficiency,13469,106.7,126,15.0,9.7,,,6.6,long prompt
+qwen3-30b-a3b-2507,long prompt ctx24k,battery/efficiency,13470,167.9,80,13.5,11.7,,,6.1,long prompt
+qwen3-30b-a3b-2507,long prompt ctx24k (22k tokens),battery/efficiency,21972,319.5,69,11.5,11.8,,,6.1,long prompt
