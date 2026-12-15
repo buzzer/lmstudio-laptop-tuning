@@ -98,6 +98,32 @@ Kept (`configs/after/qwen3-30b-a3b-2507.json`): context 16k, full GPU offload, K
 The sweep script is `scripts/sweep_qwen3_2507.ps1`. Copy the config to
 `user-concrete-model-default-config\qwen\qwen3-30b-a3b-2507.json`; delete that file to return to the defaults.
 
+## Added 2026-12-15: Qwen3-30B-A3B-Instruct-2507, ByteShape Q3_K_S (2.66 bpw, 9.5 GB)
+
+The Q4_K_M file above was replaced by a much smaller quantization, so more of the GPU memory is left for context.
+Same conditions as the section above (battery, "Best power efficiency", Vulkan 2.86.1). Short prompt = ~1,300 tokens.
+Results fluctuate a lot on battery (the same setting gave 99 to 180 tok/s prefill), so the batch-size
+comparison was repeated interleaved (A/B/A/B/A/B).
+
+| Short prompt | Previous config (ctx 49k, KV f16, batch 512) | Tuned (ctx 64k, KV q8_0, batch 2048) |
+|---|---|---|
+| Prefill | 106-119 tok/s | mean **158** tok/s (142-183) |
+| Generation | 21-29 tok/s | **29-30** tok/s |
+| RAM free while loaded | ~8 GB | ~9 GB |
+
+Kept (`configs/after/qwen3-30b-a3b-2507-byteshape-q3ks.json`): context 64k, full GPU offload, KV cache q8_0 on GPU,
+flash attention, physical and eval batch 2048, 8 threads. Sampling set to the model card's recommendation
+(temperature 0.7, top-k 20, top-p 0.8, min-p 0, repeat penalty off).
+
+- Unlike the other models, this one **prefers a large batch**: 2048 beat 512 by ~40 % prefill in three alternating rounds
+  (158 vs 113 tok/s mean); 4096 was not better, 128/256 were slower. Generation speed is unaffected.
+- Context: 64k, 96k and 128k all load and survive a 22,000-token prompt (prefill drops to ~81 tok/s and generation to
+  ~12 tok/s at that length). 128k leaves only ~5 GB of RAM free, so 64k is the default.
+- Thread count (4/8/16) and f16 KV cache gave no benefit.
+- Only speed and memory were measured, not output quality: a 2.66 bpw file is compressed harder than Q4_K_M.
+
+The sweep script is `scripts/sweep_qwen3_byteshape.ps1`.
+
 ## Cleanup done
 
 - Removed outdated runtimes: CUDA 2.67.0 (no NVIDIA GPU), CPU 2.67.0/2.82.0, Vulkan 2.67.0/2.80.1/2.81.0.

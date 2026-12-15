@@ -39,3 +39,26 @@ qwen3-30b-a3b-2507,final (confirm) ctx16k,battery/efficiency,1294,7.6,170,22.0,1
 qwen3-30b-a3b-2507,long prompt ctx16k,battery/efficiency,13469,106.7,126,15.0,9.7,,,6.6,long prompt
 qwen3-30b-a3b-2507,long prompt ctx24k,battery/efficiency,13470,167.9,80,13.5,11.7,,,6.1,long prompt
 qwen3-30b-a3b-2507,long prompt ctx24k (22k tokens),battery/efficiency,21972,319.5,69,11.5,11.8,,,6.1,long prompt
+qwen3-30b-a3b-2507-byteshape-q3ks,user config ctx49k kv f16 pbs512,battery/efficiency,1294,12.2,106,21.2,7.4,,,8.4,first run after load, cold
+qwen3-30b-a3b-2507-byteshape-q3ks,user config ctx49k kv f16 pbs512 (repeat),battery/efficiency,1295,10.9,119,29.5,7.9,,,7.7,
+qwen3-30b-a3b-2507-byteshape-q3ks,ctx49k kv q8_0 pbs512,battery/efficiency,1295,13.1,99,28.1,6.1,,,10.7,
+qwen3-30b-a3b-2507-byteshape-q3ks,ctx49k kv f16 pbs512 fa,battery/efficiency,1295,10.7,121,29.7,8.4,,,8.5,
+qwen3-30b-a3b-2507-byteshape-q3ks,ctx49k kv q8_0 pbs128,battery/efficiency,1295,16.1,80,29.8,5.2,,,10.9,
+qwen3-30b-a3b-2507-byteshape-q3ks,ctx49k kv q8_0 pbs256,battery/efficiency,1295,13.2,98,29.3,6.0,,,10.9,
+qwen3-30b-a3b-2507-byteshape-q3ks,ctx49k kv q8_0 pbs1024 ebs1024,battery/efficiency,1294,10.1,128,29.3,7.3,,,9.7,
+qwen3-30b-a3b-2507-byteshape-q3ks,ctx49k kv q8_0 pbs2048 ebs2048,battery/efficiency,1294,7.2,180,29.1,6.8,,,9.3,
+qwen3-30b-a3b-2507-byteshape-q3ks,ctx49k kv q8_0 pbs4096 ebs4096,battery/efficiency,1295,9.1,143,29.3,7.3,,,8.4,
+qwen3-30b-a3b-2507-byteshape-q3ks,ctx49k kv f16 pbs2048 ebs2048,battery/efficiency,1295,13.0,99,21.4,8.1,,,7.8,noisy
+qwen3-30b-a3b-2507-byteshape-q3ks,ctx49k kv q8_0 pbs2048 threads4,battery/efficiency,1294,10.3,126,24.8,6.8,,,10.1,noisy
+qwen3-30b-a3b-2507-byteshape-q3ks,ctx49k kv q8_0 pbs2048 threads16,battery/efficiency,1295,11.2,116,25.1,6.8,,,10.1,noisy
+qwen3-30b-a3b-2507-byteshape-q3ks,ABAB round1 pbs512,battery/efficiency,1294,12.6,103,23.7,6.3,,,9.3,interleaved A/B
+qwen3-30b-a3b-2507-byteshape-q3ks,ABAB round1 pbs2048,battery/efficiency,1294,7.1,183,29.6,6.6,,,9.1,interleaved A/B
+qwen3-30b-a3b-2507-byteshape-q3ks,ABAB round2 pbs512,battery/efficiency,1295,11.3,115,29.4,5.4,,,10.5,interleaved A/B
+qwen3-30b-a3b-2507-byteshape-q3ks,ABAB round2 pbs2048,battery/efficiency,1294,9.1,142,29.8,6.8,,,9.9,interleaved A/B
+qwen3-30b-a3b-2507-byteshape-q3ks,ABAB round3 pbs512,battery/efficiency,1295,10.8,120,29.9,6.2,,,10.5,interleaved A/B
+qwen3-30b-a3b-2507-byteshape-q3ks,ABAB round3 pbs2048,battery/efficiency,1295,8.7,149,30.1,6.8,,,10.0,interleaved A/B
+qwen3-30b-a3b-2507-byteshape-q3ks,ctx64k kv q8_0 pbs2048,battery/efficiency,1293,9.1,142,29.8,7.2,,,8.3,
+qwen3-30b-a3b-2507-byteshape-q3ks,ctx96k kv q8_0 pbs2048,battery/efficiency,1295,9.1,142,29.4,8.8,,,7.3,
+qwen3-30b-a3b-2507-byteshape-q3ks,ctx128k kv q8_0 pbs2048,battery/efficiency,1295,7.2,180,28.2,12.8,,,4.0,
+qwen3-30b-a3b-2507-byteshape-q3ks,ctx64k long prompt,battery/efficiency,21971,272.9,81,12.4,5.9,,,9.6,long prompt
+qwen3-30b-a3b-2507-byteshape-q3ks,ctx128k long prompt,battery/efficiency,21971,272.7,81,12.6,11.9,,,5.2,long prompt
