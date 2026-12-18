@@ -42,3 +42,19 @@ Raw answers and per-run scores: `results/run1/`.
 
 Limits: small single-file Python tasks and one short tool-use exchange. No multi-file work, no ROS, no long agent
 sessions. Three runs per task are few.
+
+## Results run2-medium: gpt-oss-20b with reasoning effort "medium"
+
+Same tasks, `run_coding.ps1 -ReasoningEffort medium`. Run on battery, so times are not comparable with run1; compare tokens.
+
+| Task (runs fully solved of 3) | low (run1) | medium (run2) |
+|---|---|---|
+| c1_cache_bugs | 3 | 3 |
+| c2_duration | 3 | 3 |
+| c3_grid_path | 3 | 3 |
+| c4_build_order | 2 | 2 |
+| c5_expression | 0 | **3** |
+| c6_tool_use | 3 | 2 (once wrote the file twice) |
+| **Total (of 18)** | 14 | **16** |
+| Single checks (of 138) | 126 | 130 |
+| Completion tokens, all runs | ~11,100 | ~28,600 (2.6x) |

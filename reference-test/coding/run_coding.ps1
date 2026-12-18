@@ -8,7 +8,8 @@ param(
   [Parameter(Mandatory)][string[]]$Models,
   [string]$Out = "$PSScriptRoot\results\$(Get-Date -Format yyyy-MM-dd)",
   [double[]]$Temperatures = @(0, 0.7, 0.7),
-  [int]$MaxTokens = 6000
+  [int]$MaxTokens = 6000,
+  [ValidateSet('', 'low', 'medium', 'high')][string]$ReasoningEffort = ''   # gpt-oss; '' = model default (low)
 )
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
@@ -57,6 +58,7 @@ foreach ($model in $Models) {
         foreach ($turn in 1..6) {
           $body = @{ model = $model; temperature = $Temperatures[$run]; top_p = 0.8; top_k = 20; max_tokens = $MaxTokens; messages = $messages }
           if ($task.tool_task) { $body.tools = $tools }
+          if ($ReasoningEffort) { $body.reasoning_effort = $ReasoningEffort }
           $r = Invoke-Chat $body
           $msg = $r.choices[0].message
           $finish = $r.choices[0].finish_reason
