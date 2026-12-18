@@ -9,7 +9,7 @@ param(
   [string]$Out = "$PSScriptRoot\results\$(Get-Date -Format yyyy-MM-dd)",
   [double[]]$Temperatures = @(0, 0.7, 0.7),
   [int]$MaxTokens = 6000,
-  [ValidateSet('', 'low', 'medium', 'high')][string]$ReasoningEffort = ''   # gpt-oss; '' = model default (low)
+  [ValidateSet('', 'none', 'low', 'medium', 'high')][string]$ReasoningEffort = ''   # '' = model default; 'none' switches thinking off (Qwen3.6, Gemma 4)
 )
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8

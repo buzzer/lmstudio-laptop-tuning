@@ -1,0 +1,64 @@
+{
+  "preset": "",
+  "operation": {
+    "fields": []
+  },
+  "load": {
+    "fields": [
+      {
+        "value": 32768,
+        "key": "llm.load.contextLength"
+      },
+      {
+        "value": 1.0,
+        "key": "llm.load.llama.acceleration.offloadRatio"
+      },
+      {
+        "value": 8,
+        "key": "llm.load.llama.cpuThreadPoolSize"
+      },
+      {
+        "value": 2048,
+        "key": "llm.load.llama.evalBatchSize"
+      },
+      {
+        "value": 2048,
+        "key": "llm.load.llama.physicalBatchSize"
+      },
+      {
+        "value": 1,
+        "key": "llm.load.numParallelSessions"
+      },
+      {
+        "value": false,
+        "key": "llm.load.llama.keepModelInMemory"
+      },
+      {
+        "value": false,
+        "key": "llm.load.llama.tryMmap"
+      },
+      {
+        "value": true,
+        "key": "llm.load.llama.flashAttention"
+      },
+      {
+        "value": true,
+        "key": "llm.load.offloadKVCacheToGpu"
+      },
+      {
+        "value": {
+          "value": "q8_0",
+          "checked": true
+        },
+        "key": "llm.load.llama.kCacheQuantizationType"
+      },
+      {
+        "value": {
+          "value": "q8_0",
+          "checked": true
+        },
+        "key": "llm.load.llama.vCacheQuantizationType"
+      }
+    ]
+  }
+}

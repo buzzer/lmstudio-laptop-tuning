@@ -1,0 +1,215 @@
+[
+  {
+    "id": "c1_cache_bugs",
+    "run": 1,
+    "temperature": 0.0,
+    "finish": "stop",
+    "seconds": 47.3,
+    "completion_tokens": 545,
+    "content": "```python\nimport time\nfrom collections import OrderedDict\n\nclass TTLCache:\n    def __init__(self, capacity, ttl, clock=time.monotonic):\n        self.capacity = capacity\n        self.ttl = ttl\n        self._clock = clock\n        # _data stores {key: (value, expiry_time)}\n        # OrderedDict maintains LRU order (end is most recent)\n        self._data = OrderedDict()\n\n    def get(self, key, default=None):\n        if key not in self._data:\n            return default\n        \n        value, expires = self._data[key]\n        # Specification: expired when clock() >= time_of_last_put + ttl\n        if self._clock() >= expires:\n            del self._data[key]\n            return default\n        \n        # Successful get makes the key most recently used\n        self._data.move_to_end(key)\n        return value\n\n    def put(self, key, value):\n        now = self._clock()\n        expiry = now + self.ttl\n        \n        if key in self._data:\n            # Updating existing key restarts ttl and makes it MRU\n            self._data[key] = (value, expiry)\n            self._data.move_to_end(key)\n            return\n\n        # If adding a new key and cache is full\n        if len(self._data) >= self.capacity:\n            # 1. Try to remove expired entries first\n            expired_keys = [k for k, (v, exp) in self._data.items() if now >= exp]\n            for k in expired_keys:\n                del self._data[k]\n            \n            # 2. If still full after removing expired, evict LRU (the first item)\n            if len(self._data) >= self.capacity:\n                self._data.popitem(last=False)\n\n        self._data[key] = (value, expiry)\n\n    def __len__(self):\n        # Counts only entries that are not expired\n        now = self._clock()\n        count = 0\n        for k in list(self._data.keys()):\n            _, expires = self._data[k]\n            if now < expires:\n                count += 1\n            else:\n                # Optional: clean up expired entries during len() call to keep memory tight\n                del self._data[k]\n        return count\n```",
+    "tool_calls": []
+  },
+  {
+    "id": "c1_cache_bugs",
+    "run": 2,
+    "temperature": 0.7,
+    "finish": "stop",
+    "seconds": 37.1,
+    "completion_tokens": 469,
+    "content": "```python\nimport time\nfrom collections import OrderedDict\n\nclass TTLCache:\n    def __init__(self, capacity, ttl, clock=time.monotonic):\n        self.capacity = capacity\n        self.ttl = ttl\n        self._clock = clock\n        # Stores key -> (value, expiry_timestamp)\n        self._data = OrderedDict()\n\n    def get(self, key, default=None):\n        if key not in self._data:\n            return default\n        \n        value, expires = self._data[key]\n        # Specification: expired when clock() >= time_of_last_put + ttl\n        if self._clock() >= expires:\n            del self._data[key]\n            return default\n        \n        # Successful get makes the key most recently used\n        self._data.move_to_end(key)\n        return value\n\n    def put(self, key, value):\n        now = self._clock()\n        expires = now + self.ttl\n        \n        if key in self._data:\n            # Updating existing key restarts ttl and makes it MRU\n            self._data[key] = (value, expires)\n            self._data.move_to_end(key)\n            return\n\n        # If new key is added to a full cache\n        if len(self._data) >= self.capacity:\n            # 1. Remove expired entries first\n            expired_keys = [k for k, (v, exp) in self._data.items() if now >= exp]\n            for k in expired_keys:\n                del self._data[k]\n            \n            # 2. If still full, evict LRU (the first item in OrderedDict)\n            if len(self._data) >= self.capacity:\n                self._data.popitem(last=False)\n\n        self._data[key] = (value, expires)\n\n    def __len__(self):\n        # Counts only entries that are not expired\n        now = self._clock()\n        return sum(1 for _, expires in self._data.values() if now < expires)\n```",
+    "tool_calls": []
+  },
+  {
+    "id": "c1_cache_bugs",
+    "run": 3,
+    "temperature": 0.7,
+    "finish": "stop",
+    "seconds": 34.6,
+    "completion_tokens": 476,
+    "content": "```python\nimport time\nfrom collections import OrderedDict\n\nclass TTLCache:\n    def __init__(self, capacity, ttl, clock=time.monotonic):\n        self.capacity = capacity\n        self.ttl = ttl\n        self._clock = clock\n        # Stores key -> (value, expiry_time)\n        self._data = OrderedDict()\n\n    def get(self, key, default=None):\n        if key not in self._data:\n            return default\n        \n        value, expires = self._data[key]\n        # An entry is expired when clock() >= time_of_last_put + ttl\n        if self._clock() >= expires:\n            del self._data[key]\n            return default\n        \n        # A successful get makes the key the most recently used\n        self._data.move_to_end(key)\n        return value\n\n    def put(self, key, value):\n        now = self._clock()\n        expiry = now + self.ttl\n\n        if key in self._data:\n            # Updating an existing key never evicts another entry and restarts its ttl\n            self._data[key] = (value, expiry)\n            self._data.move_to_end(key)\n            return\n\n        # If adding a new key to a full cache\n        if len(self._data) >= self.capacity:\n            # 1. Remove expired entries first\n            expired_keys = [k for k, (v, exp) in self._data.items() if now >= exp]\n            for k in expired_keys:\n                del self._data[k]\n            \n            # 2. Only if it is still full, the least recently used entry is evicted\n            if len(self._data) >= self.capacity:\n                self._data.popitem(last=False)\n\n        self._data[key] = (value, expiry)\n\n    def __len__(self):\n        # len(cache) counts only entries that are not expired\n        now = self._clock()\n        return sum(1 for _, expires in self._data.values() if now < expires)\n```",
+    "tool_calls": []
+  },
+  {
+    "id": "c2_duration",
+    "run": 1,
+    "temperature": 0.0,
+    "finish": "stop",
+    "seconds": 32.0,
+    "completion_tokens": 434,
+    "content": "```python\nimport re\n\ndef parse_duration(text: str) -> int:\n    \"\"\"\n    Parses a duration string into total seconds.\n    Format: parts of [integer][unit] where unit is d, h, m, or s.\n    Units must appear at most once and in order: d, h, m, s.\n    \"\"\"\n    text = text.strip()\n    if not text:\n        raise ValueError(\"Empty duration string\")\n\n    # Regex to match the entire string as a sequence of (digits)(unit)\n    # The pattern ensures we capture groups of digits followed by one of d, h, m, s\n    pattern = r'^(\\d+d)?(\\d+h)?(\\d+m)?(\\d+s)?$'\n    match = re.match(pattern, text)\n\n    if not match or text == \"\":\n        raise ValueError(f\"Invalid duration format: {text}\")\n\n    # Check if the string actually contained any valid parts \n    # (to prevent empty strings or non-matching patterns from passing)\n    groups = match.groups()\n    if not any(groups):\n        raise ValueError(f\"Invalid duration format: {text}\")\n\n    # Verify that the reconstructed string matches the input to catch invalid characters/order\n    # This handles cases like \"1s1h\" which regex might partially match if not anchored correctly,\n    # though our pattern is strictly ordered.\n    \n    seconds_map = {\n        'd': 86400,\n        'h': 3600,\n        'm': 60,\n        's': 1\n    }\n\n    total_seconds = 0\n    for group in groups:\n        if group:\n            # Extract the number and the unit character\n            value = int(group[:-1])\n            unit = group[-1]\n            total_seconds += value * seconds_map[unit]\n\n    return total_seconds\n```",
+    "tool_calls": []
+  },
+  {
+    "id": "c2_duration",
+    "run": 2,
+    "temperature": 0.7,
+    "finish": "stop",
+    "seconds": 35.6,
+    "completion_tokens": 496,
+    "content": "```python\nimport re\n\ndef parse_duration(text):\n    \"\"\"\n    Parses a duration string into total seconds.\n    Format: non-negative integers followed by d, h, m, or s.\n    Example: \"1d2h30m5s\" -> 95405\n    \"\"\"\n    text = text.strip()\n    if not text:\n        raise ValueError(\"Empty duration string\")\n\n    # Regex to match the specific pattern: numbers followed by units d, h, m, or s.\n    # The pattern ensures parts are in order and units are not repeated via lookahead/logic.\n    # However, a simpler way is to use findall and then validate the full string matches.\n    pattern = r'(\\d+)([dhms])'\n    matches = re.findall(pattern, text)\n    \n    # Reconstruct the matched parts to see if they equal the input text exactly\n    reconstructed = \"\".join(f\"{val}{unit}\" for val, unit in matches)\n    if reconstructed != text:\n        raise ValueError(\"Invalid duration format\")\n\n    # Check that units are in order (d -> h -> m -> s) and unique\n    units_found = [m[1] for m in matches]\n    allowed_order = ['d', 'h', 'm', 's']\n    \n    # Validate order and uniqueness: \n    # Since we already checked reconstructed == text, we just check if units are a subsequence of allowed_order\n    last_idx = -1\n    for unit in units_found:\n        current_idx = allowed_order.index(unit)\n        if current_idx <= last_idx:\n            raise ValueError(\"Units must be in order (d, h, m, s) and unique\")\n        last_idx = current_idx\n\n    # Conversion mapping\n    multipliers = {\n        'd': 86400,\n        'h': 3600,\n        'm': 60,\n        's': 1\n    }\n\n    total_seconds = 0\n    for value, unit in matches:\n        total_seconds += int(value) * multipliers[unit]\n\n    return total_seconds\n```",
+    "tool_calls": []
+  },
+  {
+    "id": "c2_duration",
+    "run": 3,
+    "temperature": 0.7,
+    "finish": "stop",
+    "seconds": 33.0,
+    "completion_tokens": 459,
+    "content": "```python\nimport re\n\ndef parse_duration(text: str) -> int:\n    \"\"\"\n    Parses a duration string into an integer representing total seconds.\n    Supported units: d (days), h (hours), m (minutes), s (seconds).\n    Format must follow the order d, h, m, s and each unit at most once.\n    \"\"\"\n    text = text.strip()\n    if not text:\n        raise ValueError(\"Empty duration string\")\n\n    # Regex explanation:\n    # ^ matches start of string\n    # (?P<unit>...) named groups for d, h, m, s\n    # (\\d+unit)? makes each part optional\n    # The order is strictly enforced by the regex structure\n    pattern = r\"^(?:(?P<d>\\d+)d)?(?:(?P<h>\\d+)h)?(?:(?P<m>\\d+)m)?(?:(?P<s>\\d+)s)?$\"\n    match = re.match(pattern, text)\n\n    if not match or text == \"\":\n        raise ValueError(f\"Invalid duration format: {text}\")\n\n    # Check if the string contained any valid parts (to avoid matching empty strings that technically fit the pattern)\n    groups = match.groupdict()\n    if not any(groups.values()):\n        raise ValueError(f\"No valid duration parts found in: {text}\")\n\n    # Verify that the entire string was consumed by the regex \n    # (re.match with ^ and $ handles this, but we ensure no junk characters were skipped)\n    # The pattern above only matches if the whole string follows the strict d-h-m-s sequence.\n\n    seconds = 0\n    multipliers = {\n        'd': 86400,\n        'h': 3600,\n        'm': 60,\n        's': 1\n    }\n\n    for unit, multiplier in multipliers.items():\n        val = groups.get(unit)\n        if val:\n            seconds += int(val) * multiplier\n\n    return seconds\n```",
+    "tool_calls": []
+  },
+  {
+    "id": "c3_grid_path",
+    "run": 1,
+    "temperature": 0.0,
+    "finish": "stop",
+    "seconds": 41.7,
+    "completion_tokens": 564,
+    "content": "```python\nimport heapq\n\ndef shortest_path(grid):\n    \"\"\"\n    Finds the shortest path from top-left to bottom-right in a grid using Dijkstra's algorithm.\n    Returns (total_cost, path) or None if no path exists.\n    \"\"\"\n    if not grid or not grid[0]:\n        return None\n\n    rows = len(grid)\n    cols = len(grid[0])\n    start = (0, 0)\n    goal = (rows - 1, cols - 1)\n\n    # Check if start or goal are obstacles\n    if grid[start[0]][start[1]] is None or grid[goal[0]][goal[1]] is None:\n        return None\n\n    # Priority Queue stores (cumulative_cost, r, c)\n    # We use a dictionary to track the minimum cost to reach each cell\n    pq = [(0, 0, 0)]\n    min_costs = {(0, 0): 0}\n    # To reconstruct the path: parent[child_node] = parent_node\n    parents = {}\n\n    while pq:\n        current_cost, r, c = heapq.heappop(pq)\n\n        # If we found a more expensive path to an already visited node, skip it\n        if current_cost > min_costs.get((r, c), float('inf')):\n            continue\n\n        # Goal reached\n        if (r, c) == goal:\n            path = []\n            curr = goal\n            while curr in parents:\n                path.append(curr)\n                curr = parents[curr]\n            path.append(start)\n            return (current_cost, path[::-1])\n\n        # Explore neighbors (Up, Down, Left, Right)\n        for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:\n            nr, nc = r + dr, c + dc\n\n            if 0 <= nr < rows and 0 <= nc < cols:\n                cell_cost = grid[nr][nc]\n                if cell_cost is not None:\n                    new_cost = current_cost + cell_cost\n                    if new_cost < min_costs.get((nr, nc), float('inf')):\n                        min_costs[(nr, nc)] = new_cost\n                        parents[(nr, nc)] = (r, c)\n                        heapq.heappush(pq, (new_cost, nr, nc))\n\n    return None\n```",
+    "tool_calls": []
+  },
+  {
+    "id": "c3_grid_path",
+    "run": 2,
+    "temperature": 0.7,
+    "finish": "stop",
+    "seconds": 42.1,
+    "completion_tokens": 581,
+    "content": "```python\nimport heapq\n\ndef shortest_path(grid):\n    \"\"\"\n    Finds the shortest path in a grid using Dijkstra's algorithm.\n    Returns (total_cost, path) or None if no path exists.\n    \"\"\"\n    if not grid or not grid[0]:\n        return None\n    \n    rows = len(grid)\n    cols = len(grid[0])\n    start = (0, 0)\n    goal = (rows - 1, cols - 1)\n\n    # Check if start or goal are obstacles\n    if grid[start[0]][start[1]] is None or grid[goal[0]][goal[1]] is None:\n        return None\n\n    # Priority Queue stores (cumulative_cost, r, c)\n    # We don't count the cost of the start cell as per instructions.\n    pq = [(0, 0, 0)]\n    \n    # dist keeps track of the minimum cost to reach each cell\n    dist = {(0, 0): 0}\n    \n    # parent keeps track of the path for reconstruction\n    parent = {}\n\n    while pq:\n        current_cost, r, c = heapq.heappop(pq)\n\n        # If we reached the goal, reconstruct and return path\n        if (r, c) == goal:\n            path = []\n            curr = goal\n            while curr in parent:\n                path.append(curr)\n                curr = parent[curr]\n            path.append(start)\n            return (current_cost, path[::-1])\n\n        # If we found a better way to this cell already, skip\n        if current_cost > dist.get((r, c), float('inf')):\n            continue\n\n        # Explore neighbors: Up, Down, Left, Right\n        for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:\n            nr, nc = r + dr, c + dc\n\n            if 0 <= nr < rows and 0 <= nc < cols:\n                cell_cost = grid[nr][nc]\n                \n                # Check if neighbor is not an obstacle\n                if cell_cost is not None:\n                    new_cost = current_cost + cell_cost\n                    \n                    if new_cost < dist.get((nr, nc), float('inf')):\n                        dist[(nr, nc)] = new_cost\n                        parent[(nr, nc)] = (r, c)\n                        heapq.heappush(pq, (new_cost, nr, nc))\n\n    return None\n```",
+    "tool_calls": []
+  },
+  {
+    "id": "c3_grid_path",
+    "run": 3,
+    "temperature": 0.7,
+    "finish": "stop",
+    "seconds": 40.3,
+    "completion_tokens": 559,
+    "content": "```python\nimport heapq\n\ndef shortest_path(grid):\n    \"\"\"\n    Finds the shortest path in a grid using Dijkstra's algorithm.\n    Returns (total_cost, path) or None if no path exists.\n    \"\"\"\n    if not grid or not grid[0]:\n        return None\n\n    rows = len(grid)\n    cols = len(grid[0])\n    start = (0, 0)\n    goal = (rows - 1, cols - 1)\n\n    # Check if start or goal are obstacles\n    if grid[start[0]][start[1]] is None or grid[goal[0]][goal[1]] is None:\n        return None\n\n    # Priority Queue stores: (cumulative_cost, r, c)\n    # We use a dictionary to keep track of the minimum cost to reach each cell\n    pq = [(0, 0, 0)]\n    min_costs = {(0, 0): 0}\n    # parent maps child -> parent for path reconstruction\n    parent = {}\n\n    while pq:\n        current_cost, r, c = heapq.heappop(pq)\n\n        # If we reached the goal, reconstruct and return the path\n        if (r, c) == goal:\n            path = []\n            curr = goal\n            while curr in parent:\n                path.append(curr)\n                curr = parent[curr]\n            path.append(start)\n            return (current_cost, path[::-1])\n\n        # If we found a more expensive path to this cell already, skip it\n        if current_cost > min_costs.get((r, c), float('inf')):\n            continue\n\n        # Explore neighbors: Up, Down, Left, Right\n        for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:\n            nr, nc = r + dr, c + dc\n\n            if 0 <= nr < rows and 0 <= nc < cols:\n                cell_val = grid[nr][nc]\n                if cell_val is not None:\n                    new_cost = current_cost + cell_val\n                    if new_cost < min_costs.get((nr, nc), float('inf')):\n                        min_costs[(nr, nc)] = new_cost\n                        parent[(nr, nc)] = (r, c)\n                        heapq.heappush(pq, (new_cost, nr, nc))\n\n    return None\n```",
+    "tool_calls": []
+  },
+  {
+    "id": "c4_build_order",
+    "run": 1,
+    "temperature": 0.0,
+    "finish": "stop",
+    "seconds": 35.5,
+    "completion_tokens": 484,
+    "content": "```python\nimport heapq\n\ndef build_order(deps):\n    \"\"\"\n    Returns a topological sort of the packages in 'deps'.\n    If multiple valid orders exist, returns the lexicographically smallest one.\n    Raises ValueError if a cycle is detected.\n    \"\"\"\n    # 1. Build adjacency list and calculate in-degrees\n    # adj: dependency -> list of packages that depend on it\n    # in_degree: package -> number of dependencies it has\n    adj = {}\n    in_degree = {}\n    \n    # Initialize all known packages from keys and values to ensure \n    # we capture packages that only appear as dependencies.\n    all_packages = set(deps.keys())\n    for sub_deps in deps.values():\n        for d in sub_deps:\n            all_packages.add(d)\n            \n    for pkg in all_packages:\n        adj[pkg] = []\n        in_degree[pkg] = 0\n\n    # Populate the graph\n    for pkg, sub_deps in deps.items():\n        # Use a set for sub_deps to handle duplicate entries in dependency lists\n        unique_sub_deps = set(sub_deps)\n        for d in unique_sub_deps:\n            adj[d].append(pkg)\n            in_degree[pkg] += 1\n\n    # 2. Kahn's Algorithm using a Min-Heap for lexicographical order\n    # The heap will always provide the alphabetically smallest available package.\n    queue = [pkg for pkg in all_packages if in_degree[pkg] == 0]\n    heapq.heapify(queue)\n    \n    result = []\n    \n    while queue:\n        u = heapq.heappop(queue)\n        result.append(u)\n        \n        for v in adj[u]:\n            in_degree[v] -= 1\n            if in_degree[v] == 0:\n                heapq.heappush(queue, v)\n                \n    # 3. Check for cycles\n    if len(result) != len(all_packages):\n        raise ValueError(\"Dependency cycle detected\")\n        \n    return result\n```",
+    "tool_calls": []
+  },
+  {
+    "id": "c4_build_order",
+    "run": 2,
+    "temperature": 0.7,
+    "finish": "stop",
+    "seconds": 33.0,
+    "completion_tokens": 453,
+    "content": "```python\nimport heapq\n\ndef build_order(deps):\n    \"\"\"\n    Returns a topological sort of packages such that every package comes after \n    its dependencies. Uses Kahn's algorithm with a min-heap to ensure the \n    alphabetically smallest available package is picked next.\n    \"\"\"\n    # 1. Identify all unique packages involved\n    all_packages = set(deps.keys())\n    for neighbors in deps.values():\n        for d in neighbors:\n            all_packages.add(d)\n            \n    # 2. Build adjacency list (graph) and calculate in-degrees\n    # graph[u] contains packages that depend on u\n    graph = {pkg: [] for pkg in all_packages}\n    in_degree = {pkg: 0 for pkg in all_packages}\n    \n    for pkg, dependencies in deps.items():\n        # Use set to handle duplicate entries in dependency list as per requirements\n        unique_deps = set(dependencies)\n        for dep in unique_deps:\n            graph[dep].append(pkg)\n            in_degree[pkg] += 1\n            \n    # 3. Initialize min-heap with packages that have no dependencies (in-degree 0)\n    # Using a heap ensures we always pick the alphabetically smallest package next\n    queue = [pkg for pkg in all_packages if in_degree[pkg] == 0]\n    heapq.heapify(queue)\n    \n    result = []\n    \n    # 4. Process the queue\n    while queue:\n        u = heapq.heappop(queue)\n        result.append(u)\n        \n        for v in graph[u]:\n            in_degree[v] -= 1\n            if in_degree[v] == 0:\n                heapq.heappush(queue, v)\n                \n    # 5. Check for cycles\n    if len(result) != len(all_packages):\n        raise ValueError(\"Dependency cycle detected\")\n        \n    return result\n```",
+    "tool_calls": []
+  },
+  {
+    "id": "c4_build_order",
+    "run": 3,
+    "temperature": 0.7,
+    "finish": "stop",
+    "seconds": 35.0,
+    "completion_tokens": 488,
+    "content": "```python\nimport heapq\n\ndef build_order(deps):\n    \"\"\"\n    Returns a list of all packages in topological order such that every package\n    comes after its dependencies. Uses Kahn's algorithm with a min-priority \n    queue to ensure alphabetical ordering for ties.\n    \"\"\"\n    # Step 1: Build the adjacency list and calculate in-degrees\n    # adj: maps dependency -> list of packages that depend on it\n    # in_degree: maps package -> number of dependencies it has\n    adj = {}\n    in_degree = {}\n    \n    # We must include all packages mentioned in deps keys AND values\n    all_packages = set(deps.keys())\n    for sub_deps in deps.values():\n        for d in sub_deps:\n            all_packages.add(d)\n            \n    for pkg in all_packages:\n        adj[pkg] = []\n        in_degree[pkg] = 0\n\n    # Step 2: Populate the graph structures\n    for pkg, sub_deps in deps.items():\n        # Use a set for dependencies to handle duplicates gracefully\n        unique_sub_deps = set(sub_deps)\n        for d in unique_sub_deps:\n            # d must come before pkg\n            adj[d].append(pkg)\n            in_degree[pkg] += 1\n\n    # Step 3: Kahn's Algorithm using a Min-Heap for alphabetical order\n    # Start with all packages that have 0 dependencies\n    queue = [pkg for pkg in all_packages if in_degree[pkg] == 0]\n    heapq.heapify(queue)\n    \n    result = []\n    \n    while queue:\n        u = heapq.heappop(queue)\n        result.append(u)\n        \n        for v in adj[u]:\n            in_degree[v] -= 1\n            if in_degree[v] == 0:\n                heapq.heappush(queue, v)\n                \n    # Step 4: Check for cycles\n    if len(result) != len(all_packages):\n        raise ValueError(\"Dependency cycle detected\")\n        \n    return result\n```",
+    "tool_calls": []
+  },
+  {
+    "id": "c5_expression",
+    "run": 1,
+    "temperature": 0.0,
+    "finish": "stop",
+    "seconds": 64.2,
+    "completion_tokens": 788,
+    "content": "```python\nimport re\n\ndef evaluate(expression):\n    \"\"\"\n    Evaluates an arithmetic expression string without using eval, exec, or ast.\n    Supports +, -, *, /, unary minus, parentheses, and decimals.\n    \"\"\"\n    # Tokenize the input string\n    # Tokens: numbers (int/float), operators (+, -, *, /), parentheses, and whitespace\n    tokens = re.findall(r'\\d*\\.\\d+|\\d+|[+\\-*/()]', expression)\n    \n    # Validate that we didn't miss any non-whitespace characters (malformed input check)\n    if len(\"\".join(tokens)) != len(re.sub(r'\\s+', '', expression)):\n        raise ValueError(\"Malformed input: invalid characters detected.\")\n\n    def apply_operator(operators, values):\n        if not operators:\n            return\n        op = operators.pop()\n        if op == 'u-':\n            if not values: raise ValueError(\"Malformed expression\")\n            values.append(-values.pop())\n            return\n        \n        if len(values) < 2:\n            raise ValueError(\"Malformed expression\")\n        right = values.pop()\n        left = values.pop()\n        \n        if op == '+': values.append(left + right)\n        elif op == '-': values.append(left - right)\n        elif op == '*': values.append(left * right)\n        elif op == '/':\n            if right == 0:\n                raise ZeroDivisionError(\"division by zero\")\n            values.append(left / right)\n\n    precedence = {'+': 1, '-': 1, '*': 2, '/': 2, 'u-': 3}\n    values = []\n    operators = []\n    \n    i = 0\n    while i < len(tokens):\n        token = tokens[i]\n\n        if re.match(r'^\\d', token) or (len(token) > 1 and token[0] == '.'):\n            # It's a number\n            values.append(float(token))\n        elif token == '(':\n            operators.append('(')\n        elif token == ')':\n            while operators and operators[-1] != '(':\n                apply_operator(operators, values)\n            if not operators:\n                raise ValueError(\"Mismatched parentheses\")\n            operators.pop()  # Remove '('\n        else:\n            # It's an operator\n            # Check for unary minus: if '-' is at start or follows another operator/left paren\n            if token == '-':\n                if i == 0 or tokens[i-1] in '+-*/(':\n                    token = 'u-'\n            \n            while (operators and operators[-1] != '(' and \n                   precedence.get(operators[-1], 0) >= precedence.get(token, 0)):\n                # Special case: unary minus has higher precedence than binary ops\n                if token == 'u-' and operators[-1] == 'u-':\n                    break\n                apply_operator(operators, values)\n            operators.append(token)\n        i += 1\n\n    while operators:\n        if operators[-1] == '(':\n            raise ValueError(\"Mismatched parentheses\")\n        apply_operator(operators, values)\n\n    if len(values) != 1:\n        raise ValueError(\"Malformed expression\")\n    \n    result = values[0]\n    # Return int if it's a whole number to match common expectations, else float\n    return int(result) if result.is_integer() else result\n```",
+    "tool_calls": []
+  },
+  {
+    "id": "c5_expression",
+    "run": 2,
+    "temperature": 0.7,
+    "finish": "stop",
+    "seconds": 57.8,
+    "completion_tokens": 731,
+    "content": "```python\nimport re\n\ndef evaluate(expression):\n    \"\"\"\n    Evaluates an arithmetic expression string without using eval, exec, or ast.\n    Supports +, -, *, /, unary minus, parentheses, and decimals.\n    \"\"\"\n    # Tokenize the input string\n    # Tokens: numbers (int/float), operators (+, -, *, /), parentheses, and whitespace\n    tokens = re.findall(r'\\d+\\.\\d+|\\d+|[+\\-*/()]', expression)\n    \n    # Validate that the reconstructed tokens match the non-whitespace input \n    # to detect malformed characters (like letters or symbols not in regex)\n    stripped_input = \"\".join(expression.split())\n    reconstructed = \"\".join(tokens)\n    if len(reconstructed) != len(stripped_input):\n        raise ValueError(\"Malformed input: invalid characters detected.\")\n\n    pos = 0\n\n    def parse_expression():\n        nonlocal pos\n        # Handle addition and subtraction (lowest precedence)\n        left = parse_term()\n        while pos < len(tokens) and tokens[pos] in ('+', '-'):\n            op = tokens[pos]\n            pos += 1\n            right = parse_term()\n            if op == '+':\n                left += right\n            else:\n                left -= right\n        return left\n\n    def parse_term():\n        nonlocal pos\n        # Handle multiplication and division\n        left = parse_factor()\n        while pos < len(tokens) and tokens[pos] in ('*', '/'):\n            op = tokens[pos]\n            pos += 1\n            right = parse_factor()\n            if op == '*':\n                left *= right\n            else:\n                if right == 0:\n                    raise ZeroDivisionError(\"division by zero\")\n                left /= right\n        return left\n\n    def parse_factor():\n        nonlocal pos\n        if pos >= len(tokens):\n            raise ValueError(\"Unexpected end of expression\")\n\n        token = tokens[pos]\n\n        # Handle unary minus\n        if token == '-':\n            pos += 1\n            return -parse_factor()\n        \n        # Handle unary plus (ignored)\n        if token == '+':\n            pos += 1\n            return parse_factor()\n\n        # Handle parentheses\n        if token == '(':\n            pos += 1\n            result = parse_expression()\n            if pos >= len(tokens) or tokens[pos] != ')':\n                raise ValueError(\"Missing closing parenthesis\")\n            pos += 1\n            return result\n\n        # Handle numbers\n        try:\n            val = float(token)\n            # Convert to int if it's a whole number for cleaner output, \n            # though float is fine for calculations.\n            if val.is_integer():\n                val = int(val)\n            pos += 1\n            return val\n        except ValueError:\n            raise ValueError(f\"Unexpected token: {token}\")\n\n    try:\n        result = parse_expression()\n        # If there are tokens left, the expression was malformed (e.g., \"1 + 2 3\")\n        if pos < len(tokens):\n            raise ValueError(\"Malformed expression: extra tokens found\")\n        return result\n    except (IndexError, TypeError):\n        raise ValueError(\"Malformed expression\")\n\n```",
+    "tool_calls": []
+  },
+  {
+    "id": "c5_expression",
+    "run": 3,
+    "temperature": 0.7,
+    "finish": "stop",
+    "seconds": 87.7,
+    "completion_tokens": 1095,
+    "content": "```python\nimport re\n\ndef evaluate(expression):\n    \"\"\"\n    Evaluates an arithmetic expression string without using eval, exec, or ast.\n    Supports: +, -, *, /, unary minus, parentheses, decimals, and integers.\n    \"\"\"\n    # Tokenize the input string\n    # Tokens: numbers (including decimals), operators (+,-,*,/), parentheses, and whitespace (to be ignored)\n    tokens = re.findall(r'\\d*\\.\\d+|\\d+|[+\\-*/()]', expression)\n    \n    # Validate that we didn't miss any characters (detect malformed input like \"12abc\")\n    cleaned_expr = \"\".join(expression.split())\n    token_str = \"\".join(tokens).replace(\" \", \"\")\n    if len(re.sub(r'\\s+', '', expression)) != len(token_str):\n        # This is a simple heuristic; more robustly, we check if re-joining tokens matches stripped input\n        pass \n\n    # Re-verify token integrity by checking if the reconstructed string matches original non-whitespace\n    if \"\".join(tokens) != \"\".join(expression.split()):\n         raise ValueError(\"Malformed expression\")\n\n    pos = 0\n\n    def parse_expression():\n        nonlocal pos\n        nodes = [parse_term()]\n        while pos < len(tokens) and tokens[pos] in ('+', '-'):\n            op = tokens[pos]\n            pos += 1\n            right = parse_term()\n            if op == '+':\n                nodes.append(('+', right)) # Using a list-based approach for left associativity\n            else:\n                nodes.append(('-', right))\n        \n        # Apply operations left-to-right to maintain left associativity\n        res = nodes[0]\n        for i in range(1, len(nodes)):\n            op, right = nodes[i]\n            if isinstance(res, (int, float)) and isinstance(right, (int, float)):\n                if op == '+': res += right\n                else: res -= right\n            else:\n                # This part handles the structure if we were building a tree, \n                # but here we evaluate immediately for simplicity.\n                pass\n        return res\n\n    # Because of left-associativity and precedence, a standard Recursive Descent Parser is better:\n    \n    def get_tokens():\n        nonlocal pos\n        if pos >= len(tokens):\n            raise ValueError(\"Unexpected end of expression\")\n        return tokens[pos]\n\n    def parse_primary():\n        nonlocal pos\n        if pos >= len(tokens):\n            raise ValueError(\"Unexpected end of expression\")\n        \n        token = tokens[pos]\n        \n        # Unary minus\n        if token == '-':\n            pos += 1\n            return -parse_primary()\n        # Unary plus (ignored)\n        elif token == '+':\n            pos += 1\n            return parse_primary()\n        # Parentheses\n        elif token == '(':\n            pos += 1\n            result = parse_expr()\n            if pos >= len(tokens) or tokens[pos] != ')':\n                raise ValueError(\"Missing closing parenthesis\")\n            pos += 1\n            return result\n        # Numbers\n        else:\n            try:\n                val = float(token)\n                pos += 1\n                return val\n            except ValueError:\n                raise ValueError(f\"Invalid token: {token}\")\n\n    def parse_term():\n        nonlocal pos\n        left = parse_primary()\n        while pos < len(tokens) and tokens[pos] in ('*', '/'):\n            op = tokens[pos]\n            pos += 1\n            right = parse_primary()\n            if op == '*':\n                left *= right\n            else:\n                if right == 0:\n                    raise ZeroDivisionError(\"division by zero\")\n                left /= right\n        return left\n\n    def parse_expr():\n        nonlocal pos\n        left = parse_term()\n        while pos < len(tokens) and tokens[pos] in ('+', '-'):\n            op = tokens[pos]\n            pos += 1\n            right = parse_term()\n            if op == '+':\n                left += right\n            else:\n                left -= right\n        return left\n\n    try:\n        result = parse_expr()\n        if pos < len(tokens):\n            raise ValueError(\"Unexpected extra tokens\")\n        # Return int if it's a whole number to match common expectations, \n        # but float is fine for \"true division\" context.\n        return int(result) if result == int(result) else result\n    except (IndexError, TypeError):\n        raise ValueError(\"Malformed expression\")\n\n# Example usage:\n# print(evaluate(\"3 + 5 * (2 - 8)\")) # -27\n# print(evaluate(\"-5 + 2\"))          # -3\n# print(evaluate(\"10 / 2\"))          # 5\n```",
+    "tool_calls": []
+  },
+  {
+    "id": "c6_tool_use",
+    "run": 1,
+    "temperature": 0.0,
+    "finish": "stop",
+    "seconds": 15.6,
+    "completion_tokens": 159,
+    "content": "The maximum linear speed in `config/robot.yaml` has been reduced to 0.35.",
+    "tool_calls": [
+      {
+        "content": "",
+        "name": "read_file",
+        "path": "config/robot.yaml"
+      },
+      {
+        "content": "# mobile base\ncontroller:\n  max_linear_speed: 0.35   # m/s\n  max_angular_speed: 1.2  # rad/s\n  max_linear_accel: 0.5\nsafety:\n  min_obstacle_distance: 0.25\n  max_linear_speed_docking: 0.1",
+        "name": "write_file",
+        "path": "config/robot.yaml"
+      }
+    ]
+  },
+  {
+    "id": "c6_tool_use",
+    "run": 2,
+    "temperature": 0.7,
+    "finish": "stop",
+    "seconds": 12.9,
+    "completion_tokens": 159,
+    "content": "The maximum linear speed in `config/robot.yaml` has been reduced to 0.35.",
+    "tool_calls": [
+      {
+        "content": "",
+        "name": "read_file",
+        "path": "config/robot.yaml"
+      },
+      {
+        "content": "# mobile base\ncontroller:\n  max_linear_speed: 0.35   # m/s\n  max_angular_speed: 1.2  # rad/s\n  max_linear_accel: 0.5\nsafety:\n  min_obstacle_distance: 0.25\n  max_linear_speed_docking: 0.1",
+        "name": "write_file",
+        "path": "config/robot.yaml"
+      }
+    ]
+  },
+  {
+    "id": "c6_tool_use",
+    "run": 3,
+    "temperature": 0.7,
+    "finish": "stop",
+    "seconds": 13.5,
+    "completion_tokens": 163,
+    "content": "The `max_linear_speed` in `config/robot.yaml` has been reduced to 0.35.",
+    "tool_calls": [
+      {
+        "content": "",
+        "name": "read_file",
+        "path": "config/robot.yaml"
+      },
+      {
+        "content": "# mobile base\ncontroller:\n  max_linear_speed: 0.35   # m/s\n  max_angular_speed: 1.2  # rad/s\n  max_linear_accel: 0.5\nsafety:\n  min_obstacle_distance: 0.25\n  max_linear_speed_docking: 0.1",
+        "name": "write_file",
+        "path": "config/robot.yaml"
+      }
+    ]
+  }
+]

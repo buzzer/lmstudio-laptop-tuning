@@ -58,3 +58,20 @@ Same tasks, `run_coding.ps1 -ReasoningEffort medium`. Run on battery, so times a
 | **Total (of 18)** | 14 | **16** |
 | Single checks (of 138) | 126 | 130 |
 | Completion tokens, all runs | ~11,100 | ~28,600 (2.6x) |
+
+## Results run3: Qwen3.6-35B-A3B and Gemma 4 26B-A4B with thinking OFF
+
+`run_coding.ps1 -ReasoningEffort none`, AC power, llama.cpp Vulkan 2.87.1.
+With thinking on (model default), Qwen3.6 used all 8000 tokens on the first task without producing code (484 s),
+so that run was stopped.
+
+| Task (runs fully solved of 3) | Qwen3.6 (UD-Q3_K_M) | Gemma 4 26B (UD-Q4_K_M) |
+|---|---|---|
+| c1_cache_bugs | 3 | 3 |
+| c2_duration | 3 | 3 |
+| c3_grid_path | 3 | 3 |
+| c4_build_order | 3 | 3 |
+| c5_expression | 1 (two runs miss one unary-minus case) | 3 |
+| c6_tool_use | 3 | 3 |
+| **Total (of 18)** | **16** | **18** |
+| Single checks (of 138) | 136 | 138 |

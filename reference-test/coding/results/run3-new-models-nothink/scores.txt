@@ -1,0 +1,42 @@
+
+== gemma-4-26b-a4b-it
+c1_cache_bugs    run 1: 8/8   47.3s   545 tok  
+c1_cache_bugs    run 2: 8/8   37.1s   469 tok  
+c1_cache_bugs    run 3: 8/8   34.6s   476 tok  
+c2_duration      run 1: 8/8   32.0s   434 tok  
+c2_duration      run 2: 8/8   35.6s   496 tok  
+c2_duration      run 3: 8/8   33.0s   459 tok  
+c3_grid_path     run 1: 8/8   41.7s   564 tok  
+c3_grid_path     run 2: 8/8   42.1s   581 tok  
+c3_grid_path     run 3: 8/8   40.3s   559 tok  
+c4_build_order   run 1: 9/9   35.5s   484 tok  
+c4_build_order   run 2: 9/9   33.0s   453 tok  
+c4_build_order   run 3: 9/9   35.0s   488 tok  
+c5_expression    run 1: 8/8   64.2s   788 tok  
+c5_expression    run 2: 8/8   57.8s   731 tok  
+c5_expression    run 3: 8/8   87.7s  1095 tok  
+c6_tool_use      run 1: 5/5   15.6s   159 tok  
+c6_tool_use      run 2: 5/5   12.9s   159 tok  
+c6_tool_use      run 3: 5/5   13.5s   163 tok  
+TOTAL tasks fully solved 18/18, checks 138/138, time 699s
+
+== qwen3.6-35b-a3b
+c1_cache_bugs    run 1: 8/8   30.9s   422 tok  
+c1_cache_bugs    run 2: 8/8   34.2s   536 tok  
+c1_cache_bugs    run 3: 8/8   28.8s   452 tok  
+c2_duration      run 1: 8/8   46.6s   719 tok  
+c2_duration      run 2: 8/8   21.7s   343 tok  
+c2_duration      run 3: 8/8   30.0s   467 tok  
+c3_grid_path     run 1: 8/8   42.8s   738 tok  
+c3_grid_path     run 2: 8/8   36.7s   661 tok  
+c3_grid_path     run 3: 8/8   35.7s   635 tok  
+c4_build_order   run 1: 9/9   33.1s   580 tok  
+c4_build_order   run 2: 9/9   30.6s   555 tok  
+c4_build_order   run 3: 9/9   32.0s   581 tok  
+c5_expression    run 1: 7/8   76.7s  1372 tok  t_unary
+c5_expression    run 2: 8/8   73.4s  1325 tok  
+c5_expression    run 3: 7/8   92.2s  1496 tok  t_unary
+c6_tool_use      run 1: 5/5   17.5s   183 tok  
+c6_tool_use      run 2: 5/5   15.0s   180 tok  
+c6_tool_use      run 3: 5/5   15.3s   188 tok  
+TOTAL tasks fully solved 16/18, checks 136/138, time 693s

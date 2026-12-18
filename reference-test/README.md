@@ -89,3 +89,28 @@ code gpt-oss ~ Coder > the two Instruct files.
 Answers: `results/2026-12-18-all4/`.
 
 Harder, automatically scored coding tasks: [coding/](coding/README.md).
+
+## Results: Qwen3.6-35B-A3B and Gemma 4 26B-A4B (text tasks, thinking on)
+
+Judged by Claude (Sonnet 5.5), only partly blind. gpt-oss column: see the four-model run above.
+
+| Task | Qwen3.6 | Gemma 4 26B |
+|---|---|---|
+| 1_logik, 2_rechnen, 6_code, 7_fehlersuche | pass | pass |
+| 3_falle | **pass** (says the convention does not exist) | **pass** |
+| 4_zusammenfassen, 9_en_summary | good | good |
+| 5_email | good, concise | adds a preamble, "Dein Name" in a formal mail |
+| 8_en_email | good | good |
+| 10_en_rewrite | good, one version | three versions plus explanation, unasked |
+
+Both are the first models here to pass the made-up-convention trap (their additional background claims were not
+checked).
+
+| Speed (AC, short prompt, 32k) | Prefill tok/s | Generation tok/s |
+|---|---|---|
+| Qwen3.6 | 163 | 18.0 |
+| Gemma 4 26B | 85 | 13.5 |
+
+With a ~10k-token prompt: Qwen3.6 51 tok/s prefill, Gemma 23 tok/s.
+Load settings: `configs/after/qwen3.6-35b-a3b.json`, `configs/after/gemma-4-26b-a4b-it.json` (32k, batch 2048,
+KV q8_0 on GPU).
