@@ -1,0 +1,94 @@
+{
+  "preset": "",
+  "load": {
+    "fields": [
+      {
+        "key": "llm.load.contextLength",
+        "value": 49152
+      },
+      {
+        "key": "llm.load.llama.acceleration.offloadRatio",
+        "value": 1
+      },
+      {
+        "key": "llm.load.llama.cpuThreadPoolSize",
+        "value": 8
+      },
+      {
+        "key": "llm.load.llama.evalBatchSize",
+        "value": 2048
+      },
+      {
+        "key": "llm.load.llama.physicalBatchSize",
+        "value": 2048
+      },
+      {
+        "key": "llm.load.numParallelSessions",
+        "value": 1
+      },
+      {
+        "key": "llm.load.llama.keepModelInMemory",
+        "value": false
+      },
+      {
+        "key": "llm.load.llama.tryMmap",
+        "value": false
+      },
+      {
+        "key": "llm.load.llama.flashAttention",
+        "value": true
+      },
+      {
+        "key": "llm.load.offloadKVCacheToGpu",
+        "value": true
+      },
+      {
+        "key": "llm.load.llama.kCacheQuantizationType",
+        "value": {
+          "value": "q8_0",
+          "checked": true
+        }
+      },
+      {
+        "key": "llm.load.llama.vCacheQuantizationType",
+        "value": {
+          "value": "q8_0",
+          "checked": true
+        }
+      }
+    ]
+  },
+  "operation": {
+    "fields": [
+      {
+        "key": "llm.prediction.temperature",
+        "value": 0.7
+      },
+      {
+        "key": "llm.prediction.topKSampling",
+        "value": 20
+      },
+      {
+        "key": "llm.prediction.topPSampling",
+        "value": {
+          "value": 0.8,
+          "checked": true
+        }
+      },
+      {
+        "key": "llm.prediction.minPSampling",
+        "value": {
+          "value": 0,
+          "checked": true
+        }
+      },
+      {
+        "key": "llm.prediction.repeatPenalty",
+        "value": {
+          "value": 1.1,
+          "checked": false
+        }
+      }
+    ]
+  }
+}

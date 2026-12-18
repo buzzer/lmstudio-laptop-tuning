@@ -62,3 +62,23 @@ qwen3-30b-a3b-2507-byteshape-q3ks,ctx96k kv q8_0 pbs2048,battery/efficiency,1295
 qwen3-30b-a3b-2507-byteshape-q3ks,ctx128k kv q8_0 pbs2048,battery/efficiency,1295,7.2,180,28.2,12.8,,,4.0,
 qwen3-30b-a3b-2507-byteshape-q3ks,ctx64k long prompt,battery/efficiency,21971,272.9,81,12.4,5.9,,,9.6,long prompt
 qwen3-30b-a3b-2507-byteshape-q3ks,ctx128k long prompt,battery/efficiency,21971,272.7,81,12.6,11.9,,,5.2,long prompt
+qwen3-30b-a3b-2507-byteshape-iq4xs,user config ctx32k kv q8_0 pbs2048,AC/efficiency,1294,6.5,200,24.2,8.1,,,7.4,
+qwen3-30b-a3b-2507-byteshape-iq4xs,user config ctx32k (repeat),AC/efficiency,1295,6,217,24.1,9.8,,,7.3,
+qwen3-30b-a3b-2507-byteshape-iq4xs,32k q8 pbs512 ebs512,AC/efficiency,1295,7.3,177,24.9,8.3,,,7.3,
+qwen3-30b-a3b-2507-byteshape-iq4xs,32k q8 pbs1024 ebs1024,AC/efficiency,1294,6.9,189,24.9,8.2,,,8.0,
+qwen3-30b-a3b-2507-byteshape-iq4xs,32k q8 pbs4096 ebs4096,AC/efficiency,1295,6.2,208,24.5,10.2,,,7.1,
+qwen3-30b-a3b-2507-byteshape-iq4xs,32k KV f16 pbs2048,AC/efficiency,1295,6,216,24.7,11.0,,,6.4,
+qwen3-30b-a3b-2507-byteshape-iq4xs,ctx16384 q8 pbs2048,AC/efficiency,1294,6.2,208,24.6,8.1,,,8.1,
+qwen3-30b-a3b-2507-byteshape-iq4xs,ctx49152 q8 pbs2048,AC/efficiency,1294,6.3,205,24.6,12.6,,,4.2,
+qwen3-30b-a3b-2507-byteshape-iq4xs,ctx65536 q8 pbs2048,AC/efficiency,1294,6.9,187,20.2,8.6,,,6.1,
+qwen3-30b-a3b-2507-byteshape-iq4xs,ctx98304 q8 pbs2048,AC/efficiency,,,,,,,,,load failed (out of memory)
+qwen3-30b-a3b-2507-byteshape-iq4xs,ctx131072 q8 pbs2048,AC/efficiency,,,,,,,,,load failed (out of memory)
+qwen3-30b-a3b-2507-byteshape-iq4xs,ctx49152 LONG 22k,AC/efficiency,21972,284.9,77,11.8,8.9,,,7.5,long prompt
+qwen3-30b-a3b-2507-byteshape-iq4xs,32k q8 pbs2048 threads6,AC/efficiency,1294,6.3,207,24.2,9.0,,,7.4,
+qwen3-30b-a3b-2507-byteshape-iq4xs,32k q8 pbs2048 threads12,AC/efficiency,1294,5.8,225,24.5,8.8,,,8.2,
+qwen3-30b-a3b-2507-byteshape-iq4xs,32k q8 pbs2048 threads8 (ref),AC/efficiency,1295,6.5,199,24.5,9.6,,,8.2,
+qwen3-30b-a3b-2507-byteshape-q3ks,R1 Q3_K_S 64k,battery/efficiency,1294,14.2,91,26.1,5.7,,,10.6,interleaved A/B
+qwen3-30b-a3b-2507-byteshape-iq4xs,R1 IQ4_XS 32k,battery/efficiency,1294,8.7,149,20.8,9.6,,,8.1,interleaved A/B
+qwen3-30b-a3b-2507-byteshape-q3ks,R2 Q3_K_S 64k,battery/efficiency,1295,11.4,114,24.8,6.9,,,10.8,interleaved A/B
+qwen3-30b-a3b-2507-byteshape-iq4xs,R2 IQ4_XS 32k,battery/efficiency,1292,6.3,206,23.7,9.5,,,8.2,interleaved A/B
+qwen3-30b-a3b-2507-byteshape-iq4xs,FINAL 49k (saved config),not recorded/efficiency,1294,6.3,206,24.2,10.1,,,6.5,

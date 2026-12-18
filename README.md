@@ -124,6 +124,31 @@ flash attention, physical and eval batch 2048, 8 threads. Sampling set to the mo
 
 The sweep script is `scripts/sweep_qwen3_byteshape.ps1`.
 
+## Added 2026-12-18: Qwen3-30B-A3B-Instruct-2507, ByteShape IQ4_XS (3.87 bpw, 13.8 GB)
+
+Measured with llama.cpp Vulkan **2.87.0**, "Best power efficiency". The parameter sweep ran on AC power.
+Do not compare these numbers with the sections above (different runtime and power source). Short prompt = ~1,300 tokens.
+
+| Setting (AC, short prompt) | Prefill | Generation |
+|---|---|---|
+| Previous config (ctx 32k, KV q8_0, batch 2048), two runs | 200-217 tok/s | 24 tok/s |
+| Batch 512 / 1024 / 4096 | 177 / 189 / 208 tok/s | 24.5-24.9 tok/s |
+| f16 KV cache | 216 tok/s | 24.7 tok/s, ~2 GB more RAM |
+| 6 / 12 threads | 207 / 225 tok/s | 24.2 / 24.5 tok/s |
+| Context 16k / 32k / 49k | 200-217 tok/s | ~24 tok/s |
+| Context 64k | 187 tok/s | 20.2 tok/s |
+| Context 96k, 128k | fails to load | |
+
+Kept (`configs/after/qwen3-30b-a3b-2507-byteshape-iq4xs.json`): context 49k, full GPU offload, KV cache q8_0 on GPU,
+flash attention, batch 2048, 8 threads, sampling as recommended for the model. The previous settings were already
+close to optimal; the changes are the larger context and the sampling defaults. A 22,000-token prompt runs at 49k
+(77 tok/s prefill, 11.8 tok/s generation).
+
+**IQ4_XS vs Q3_K_S**, two interleaved rounds **on battery** (IQ4_XS at ctx 32k, Q3_K_S at ctx 64k):
+prefill 149-206 vs 91-114 tok/s, generation 21-24 vs 25-26 tok/s. Output quality was not measured.
+
+The sweep script is `scripts/sweep_qwen3_byteshape_iq4.ps1`.
+
 ## Cleanup done
 
 - Removed outdated runtimes: CUDA 2.67.0 (no NVIDIA GPU), CPU 2.67.0/2.82.0, Vulkan 2.67.0/2.80.1/2.81.0.
