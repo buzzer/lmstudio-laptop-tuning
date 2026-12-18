@@ -87,3 +87,5 @@ code gpt-oss ~ Coder > the two Instruct files.
 | Instruct Q3_K_S | 64k | 138 | 29.6 |
 
 Answers: `results/2026-12-18-all4/`.
+
+Harder, automatically scored coding tasks: [coding/](coding/README.md).

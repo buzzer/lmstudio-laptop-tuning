@@ -1,0 +1,27 @@
+[
+  {
+    "id": "c1_cache_bugs",
+    "prompt": "The class below is buggy. Fix it so that it matches this specification exactly, keep the public interface, and reply with one Python code block containing the complete corrected code.\n\nSpecification:\n- LRU cache with a time to live per entry; clock() returns seconds.\n- An entry is expired when clock() >= time_of_last_put + ttl.\n- get(key, default) returns default for missing or expired keys.\n- A successful get and every put make the key the most recently used.\n- Updating an existing key never evicts another entry and restarts its ttl.\n- When a new key is added to a full cache, expired entries are removed first; only if it is still full, the least recently used entry is evicted.\n- len(cache) counts only entries that are not expired.\n\n```python\nimport time\nfrom collections import OrderedDict\n\nclass TTLCache:\n    def __init__(self, capacity, ttl, clock=time.monotonic):\n        self.capacity = capacity\n        self.ttl = ttl\n        self._clock = clock\n        self._data = OrderedDict()\n\n    def get(self, key, default=None):\n        if key not in self._data:\n            return default\n        value, expires = self._data[key]\n        if self._clock() > expires:\n            return default\n        return value\n\n    def put(self, key, value):\n        if len(self._data) >= self.capacity:\n            self._data.popitem(last=False)\n        self._data[key] = (value, self._clock() + self.ttl)\n\n    def __len__(self):\n        return len(self._data)\n```"
+  },
+  {
+    "id": "c2_duration",
+    "prompt": "Write a Python function parse_duration(text) that returns a number of seconds as int.\nFormat: one or more parts, each a non-negative integer followed by a unit d, h, m or s (lower case). Each unit at most once, always in the order d, h, m, s, without spaces between parts. Leading and trailing whitespace is ignored. Examples: \"1h30m\" -> 5400, \"2d\" -> 172800, \"90s\" -> 90.\nAny other string raises ValueError. Reply with one Python code block."
+  },
+  {
+    "id": "c3_grid_path",
+    "prompt": "Write a Python function shortest_path(grid). grid is a list of rows; each cell is None (obstacle) or a non-negative int, the cost of entering that cell. Move up, down, left or right from the top-left cell to the bottom-right cell. The cost of the start cell is not counted.\nReturn a tuple (total_cost, path) with path as a list of (row, column) tuples from start to goal, or None if the grid is empty or the goal cannot be reached (also when start or goal is an obstacle). Do not modify grid. It must handle a 200x200 grid quickly. Reply with one Python code block."
+  },
+  {
+    "id": "c4_build_order",
+    "prompt": "Write a Python function build_order(deps). deps maps a package name to a list of names it depends on. Return a list of all packages (including those that only appear as a dependency) in which every package comes after all of its dependencies. Whenever several packages could come next, take the alphabetically smallest. Raise ValueError if there is a dependency cycle (a package depending on itself is a cycle). Duplicate entries in a dependency list are allowed. Do not modify deps. It must work for dependency chains with 5000 packages. Reply with one Python code block."
+  },
+  {
+    "id": "c5_expression",
+    "prompt": "Write a Python function evaluate(expression) that computes an arithmetic expression string with non-negative integer and decimal numbers, the binary operators + - * /, unary minus, parentheses and optional spaces, with the usual precedence and left associativity. / is true division. Division by zero raises ZeroDivisionError. Any malformed input raises ValueError. Do not use eval, exec, compile or the ast module. Reply with one Python code block."
+  },
+  {
+    "id": "c6_tool_use",
+    "tool_task": true,
+    "prompt": "The robot drives too fast in narrow corridors. Reduce the maximum linear speed in config/robot.yaml to 0.35 and leave everything else in the file exactly as it is. Use the tools to read and write the file, then confirm briefly."
+  }
+]

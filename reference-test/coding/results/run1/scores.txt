@@ -1,0 +1,42 @@
+
+== openai_gpt-oss-20b
+c1_cache_bugs    run 1: 8/8   52.0s  1025 tok  
+c1_cache_bugs    run 2: 8/8   45.0s   868 tok  
+c1_cache_bugs    run 3: 8/8   52.0s   901 tok  
+c2_duration      run 1: 8/8   22.8s   385 tok  
+c2_duration      run 2: 8/8   28.6s   494 tok  
+c2_duration      run 3: 8/8   26.0s   448 tok  
+c3_grid_path     run 1: 8/8   35.0s   604 tok  
+c3_grid_path     run 2: 8/8   31.5s   610 tok  
+c3_grid_path     run 3: 8/8   30.2s   629 tok  
+c4_build_order   run 1: 3/9   25.9s   534 tok  t_chain, t_alphabetic, t_newly_free_smallest, t_only_dependency, t_duplicates, t_long_chain
+c4_build_order   run 2: 9/9   25.9s   550 tok  
+c4_build_order   run 3: 9/9   33.2s   703 tok  
+c5_expression    run 1: 4/8   51.2s  1065 tok  t_precedence, t_decimal_spaces, t_unary, t_nested
+c5_expression    run 2: 7/8   47.1s   992 tok  t_malformed
+c5_expression    run 3: 7/8   31.3s   662 tok  t_decimal_spaces
+c6_tool_use      run 1: 5/5   14.1s   242 tok  
+c6_tool_use      run 2: 5/5   11.3s   221 tok  
+c6_tool_use      run 3: 5/5   11.0s   215 tok  
+TOTAL tasks fully solved 14/18, checks 126/138, time 574s
+
+== qwen3-coder-30b-a3b-instruct
+c1_cache_bugs    run 1: 7/8   20.5s   371 tok  t_expiry_boundary
+c1_cache_bugs    run 2: 6/8   17.6s   357 tok  t_expiry_boundary, t_update_no_evict
+c1_cache_bugs    run 3: 7/8   17.3s   375 tok  t_expiry_boundary
+c2_duration      run 1: 6/8   29.9s   626 tok  t_missing_part, t_order_and_repeat
+c2_duration      run 2: 5/8   20.8s   430 tok  t_examples, t_whitespace_outer, t_zero
+c2_duration      run 3: 7/8   11.6s   252 tok  t_order_and_repeat
+c3_grid_path     run 1: 8/8   19.1s   379 tok  
+c3_grid_path     run 2: 4/8   17.7s   379 tok  t_simple, t_single, t_needs_up_left, t_large
+c3_grid_path     run 3: 8/8   18.7s   382 tok  
+c4_build_order   run 1: 2/9   17.6s   361 tok  t_chain, t_alphabetic, t_newly_free_smallest, t_only_dependency, t_duplicates, t_empty_and_unchanged, t_long_chain
+c4_build_order   run 2: 5/9   18.2s   382 tok  t_chain, t_only_dependency, t_duplicates, t_long_chain
+c4_build_order   run 3: 9/9   16.1s   346 tok  
+c5_expression    run 1: 8/8   26.0s   570 tok  
+c5_expression    run 2: 8/8   22.1s   560 tok  
+c5_expression    run 3: 8/8   21.5s   546 tok  
+c6_tool_use      run 1: 5/5   16.4s   291 tok  
+c6_tool_use      run 2: 5/5    7.7s   160 tok  
+c6_tool_use      run 3: 5/5    8.0s   169 tok  
+TOTAL tasks fully solved 9/18, checks 113/138, time 327s

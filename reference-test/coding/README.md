@@ -1,0 +1,44 @@
+# Coding reference test (harder tasks, scored automatically)
+
+Six tasks, three runs each (temperature 0, 0.7, 0.7; top_p 0.8, top_k 20; max 6000 tokens).
+
+```powershell
+pwsh -File run_coding.ps1 -Models <model-key>,<other-key> -Out results\<name>
+```
+```bash
+python3 -I check_coding.py results/<name>                    # Linux / WSL
+python3 -I reference_solutions.py /tmp/ref && python3 -I check_coding.py /tmp/ref   # validates the tests: 6/6
+```
+
+The checker executes model-generated code with an import allow-list, a timeout and no network. It is not a full
+sandbox.
+
+| Task | What it checks | Checks |
+|---|---|---|
+| c1_cache_bugs | fix several bugs in an LRU/TTL cache against a specification | 8 |
+| c2_duration | strict parser with many invalid inputs | 8 |
+| c3_grid_path | cheapest path on a grid with obstacles, incl. 200x200 | 8 |
+| c4_build_order | deterministic topological sort, cycles, 5000-long chain | 9 |
+| c5_expression | expression evaluator without `eval` | 8 |
+| c6_tool_use | read a config via tool call and change exactly one value | 5 |
+
+## Results run1 (2026-12, runtime llama.cpp Vulkan 2.87.x)
+
+Runs fully solved (all checks passed), of 3:
+
+| Task | gpt-oss-20b (reasoning low) | Qwen3-Coder 30B |
+|---|---|---|
+| c1_cache_bugs | **3** | 0 |
+| c2_duration | **3** | 0 |
+| c3_grid_path | **3** | 2 |
+| c4_build_order | **2** | 1 |
+| c5_expression | 0 | **3** |
+| c6_tool_use | 3 | 3 |
+| **Total (of 18)** | **14** | **9** |
+| Single checks (of 138) | 126 | 113 |
+| Total answer time | 574 s | **327 s** |
+
+Raw answers and per-run scores: `results/run1/`.
+
+Limits: small single-file Python tasks and one short tool-use exchange. No multi-file work, no ROS, no long agent
+sessions. Three runs per task are few.
