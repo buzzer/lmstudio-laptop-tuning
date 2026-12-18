@@ -166,3 +166,7 @@ and reload the model. To revert, use `configs/before/`.
 | gemma-4-e4b.json | `google\gemma-4-e4b.json` |
 | gpt-oss-20b.json | `openai\gpt-oss-20b.json` |
 | qwen3-coder-30b-a3b-instruct.json | `unsloth\Qwen3-Coder-30B-A3B-Instruct-GGUF\Qwen3-Coder-30B-A3B-Instruct-UD-Q4_K_XL.gguf.json` |
+
+## Reference quality test
+
+Seven tasks, scripts and recorded answers for comparing new models: [reference-test/](reference-test/README.md).

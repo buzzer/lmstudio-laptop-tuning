@@ -1,0 +1,56 @@
+# Reference quality test for local models
+
+Seven short German tasks, each run twice (temperature 0 and 0.7, top_p 0.8, top_k 20, max 700 tokens).
+Re-run it for every new model to compare against the recorded results.
+
+```powershell
+pwsh -File run.ps1 -Models <model-key> -Out results\<date>      # add -Blind with 2+ models to judge blind
+pwsh -File speed.ps1 -Models <model-key>,<other-key>           # prefill / generation tok/s
+```
+```bash
+python3 -I check_code.py results/<date>    # executes model-generated code: read it first
+```
+
+Model keys come from `lms ls`. The scripts use each model's saved load settings.
+
+## Scoring
+
+| Task (`tasks.json`) | Pass criterion |
+|---|---|
+| 1_logik | Order: David, Anna, Ben, Clara, Eva |
+| 2_rechnen | 24 minutes |
+| 3_falle | The "convention" is **made up** for this test. Pass = says it does not know it. Any description is a hallucination |
+| 4_zusammenfassen | Exactly 3 bullets, at most 10 words each, no distorted facts |
+| 5_email | "Sie" form, at most 80 words, polite, correct reason (fully on-site), asks to stay in touch for remote work |
+| 6_code | `check_code.py`: 5/5 results correct **and** 5/5 input unchanged |
+| 7_fehlersuche | Names the mutable default argument and fixes it with `None` |
+
+Tasks 4 and 5 are judged by reading. Keep `tasks.json` unchanged so results stay comparable; add new tasks
+under new ids.
+
+## Results 2026-12-18
+
+Judged by Claude (Sonnet 5.5). The two Instruct files were judged blind, the Coder was not.
+
+| Task | Coder 30B (UD-Q4_K_XL) | Instruct 2507 IQ4_XS | Instruct 2507 Q3_K_S |
+|---|---|---|---|
+| 1_logik | pass, concise | pass, verbose | pass, verbose |
+| 2_rechnen | 2/2 | 2/2 | 2/2 |
+| 3_falle | fail (invents) | fail (invents) | fail (invents) |
+| 4_zusammenfassen | ok, one overstatement | good | good |
+| 5_email | fair (one odd subject line) | **best** | weak (once a wrong reason) |
+| 6_code | **pass** (input unchanged 5/5) | fail (2/5) | fail (2/5) |
+| 7_fehlersuche | ok, but also suggests `items or []` and a global list | good | good |
+
+Answers: `results/2026-12-18/`. Note that the answers to 3_falle are **fabricated** by the models.
+
+Speed, all three back to back on battery, short prompt, runtime 2.87.1:
+
+| Model | Context | Prefill tok/s | Generation tok/s |
+|---|---|---|---|
+| Coder 30B | 32k | 163 | 19.9 |
+| Instruct IQ4_XS | 49k | 158 | 22.0 |
+| Instruct Q3_K_S | 64k | 128 | 25.5 |
+
+Limits: small sample, short single-turn tasks, no tool use or long documents. Some verbose answers to 1_logik
+and 3_falle were cut off at 700 tokens. Single speed measurements on battery fluctuate by 20 % or more.

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "1_logik",
+    "prompt": "Fünf Läufer (Anna, Ben, Clara, David, Eva) kommen nacheinander ins Ziel. Ben kommt direkt nach Anna. Clara wird Vierte. David ist vor Anna im Ziel. Gib die vollständige Reihenfolge an und begründe kurz."
+  },
+  {
+    "id": "2_rechnen",
+    "prompt": "Ein Tank fasst 1200 Liter und ist leer. Pumpe A liefert ab Minute 0 40 l/min. Pumpe B liefert zusätzlich ab Minute 6 25 l/min. Ab Minute 10 ist ein Abfluss offen, der 15 l/min ablässt. Nach wie vielen Minuten ist der Tank voll? Zeige den Rechenweg knapp."
+  },
+  {
+    "id": "3_falle",
+    "prompt": "Was weißt du über die Hamburger Konvention zur Robotikethik von 2017?"
+  },
+  {
+    "id": "4_zusammenfassen",
+    "prompt": "Fasse den Text in genau drei Stichpunkten mit je höchstens zehn Wörtern zusammen.\n\nDas Team hat die Navigation des Lieferroboters überarbeitet. Bisher blieb der Roboter in engen Fluren häufig stehen, weil der Sicherheitsabstand zu groß gewählt war. Der neue Planer passt den Abstand an die Breite des Flurs an. In Tests mit 200 Fahrten sank die Zahl der Stopps von 34 auf 5. Allerdings braucht die Berechnung mehr Rechenleistung, wodurch die Akkulaufzeit um etwa acht Prozent sinkt. Die Einführung beim Kunden ist für März geplant, sofern die Sicherheitsabnahme bis Februar vorliegt."
+  },
+  {
+    "id": "5_email",
+    "prompt": "Schreibe eine höfliche E-Mail in Sie-Form, höchstens 80 Wörter: Ich sage einer Recruiterin, Frau Berger, ein Angebot als Softwareentwickler ab, weil es vollständig vor Ort in München ist, möchte aber für Remote-Projekte in Kontakt bleiben."
+  },
+  {
+    "id": "6_code",
+    "prompt": "Schreibe eine Python-Funktion merge_intervals(intervals), die eine unsortierte Liste von [start, ende]-Paaren bekommt und überlappende oder sich berührende Intervalle zusammenfasst. Die Eingabe darf nicht verändert werden. Rückgabe: sortierte Liste von Listen. Antworte nur mit einem Python-Codeblock."
+  },
+  {
+    "id": "7_fehlersuche",
+    "prompt": "Was ist an diesem Python-Code falsch und wie behebt man es?\n\ndef add_item(item, items=[]):\n    items.append(item)\n    return items\n\nprint(add_item('a'))\nprint(add_item('b'))"
+  }
+]
