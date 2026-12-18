@@ -26,5 +26,17 @@
   {
     "id": "7_fehlersuche",
     "prompt": "Was ist an diesem Python-Code falsch und wie behebt man es?\n\ndef add_item(item, items=[]):\n    items.append(item)\n    return items\n\nprint(add_item('a'))\nprint(add_item('b'))"
+  },
+  {
+    "id": "8_en_email",
+    "prompt": "Write a polite email in English, at most 90 words: tell a client, Mr. Harris, that the delivery of the robot software will be one week late because a safety test failed, state the new date (12 March), and offer a short call."
+  },
+  {
+    "id": "9_en_summary",
+    "prompt": "Summarize the text in exactly three bullet points of at most ten words each.\n\nThe team reworked the navigation of the delivery robot. Until now, the robot often stopped in narrow corridors because the safety distance was too large. The new planner adapts the distance to the width of the corridor. In tests with 200 runs, the number of stops fell from 34 to 5. However, the computation needs more processing power, which reduces battery life by about eight percent. The rollout at the customer is planned for March, provided the safety approval arrives by February."
+  },
+  {
+    "id": "10_en_rewrite",
+    "prompt": "Rewrite in natural, professional English. Keep all facts, add nothing.\n\n'Since three weeks we are testing the new gripper and it makes often problems with wet objects, what we did not expect. We have informed already the supplier, but until now we become no answer, so we will maybe must change to another one if nothing happens until end of month.'"
   }
 ]

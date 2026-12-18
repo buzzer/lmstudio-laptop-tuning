@@ -10,7 +10,7 @@ param(
   [Parameter(Mandatory)][string[]]$Models,
   [string]$Out = "$PSScriptRoot\results\$(Get-Date -Format yyyy-MM-dd)",
   [switch]$Blind,
-  [int]$MaxTokens = 700
+  [int]$MaxTokens = 1500
 )
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8

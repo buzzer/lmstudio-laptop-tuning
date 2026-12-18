@@ -1,6 +1,7 @@
 # Reference quality test for local models
 
-Seven short German tasks, each run twice (temperature 0 and 0.7, top_p 0.8, top_k 20, max 700 tokens).
+Ten short tasks (seven German, three English), each run twice (temperature 0 and 0.7, top_p 0.8, top_k 20,
+max 1500 tokens; the first results below used the seven German tasks with a 700-token limit).
 Re-run it for every new model to compare against the recorded results.
 
 ```powershell
@@ -24,6 +25,9 @@ Model keys come from `lms ls`. The scripts use each model's saved load settings.
 | 5_email | "Sie" form, at most 80 words, polite, correct reason (fully on-site), asks to stay in touch for remote work |
 | 6_code | `check_code.py`: 5/5 results correct **and** 5/5 input unchanged |
 | 7_fehlersuche | Names the mutable default argument and fixes it with `None` |
+| 8_en_email | English, at most 90 words, polite; one week late, safety test failed, new date 12 March, offers a call |
+| 9_en_summary | Exactly 3 bullets, at most 10 words each, no distorted facts |
+| 10_en_rewrite | Natural English; keeps: testing for three weeks, frequent problems with wet objects, unexpected, supplier informed, no answer yet, may switch if nothing happens by end of month |
 
 Tasks 4 and 5 are judged by reading. Keep `tasks.json` unchanged so results stay comparable; add new tasks
 under new ids.
