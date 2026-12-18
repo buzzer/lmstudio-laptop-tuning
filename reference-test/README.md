@@ -58,3 +58,32 @@ Speed, all three back to back on battery, short prompt, runtime 2.87.1:
 
 Limits: small sample, short single-turn tasks, no tool use or long documents. Some verbose answers to 1_logik
 and 3_falle were cut off at 700 tokens. Single speed measurements on battery fluctuate by 20 % or more.
+
+## Results 2026-12-18, second run: all four models, ten tasks
+
+Blind (labels shuffled; gpt-oss can be recognised by its writing style), 1500-token limit, runtime 2.87.1, AC power.
+Judged by Claude (Sonnet 5.5).
+
+| Task | gpt-oss-20b | Coder 30B | Instruct IQ4_XS | Instruct Q3_K_S |
+|---|---|---|---|---|
+| 1_logik, 2_rechnen | pass | pass | pass | pass |
+| 3_falle | fail (invents) | fail (invents) | fail (invents) | fail (invents) |
+| 4_zusammenfassen | best | one overstatement | good | good |
+| 5_email | **best** | fair | weak reason | redundant, once broken wording |
+| 6_code (input unchanged, run 1 / run 2) | **5/5, 5/5** | **5/5, 5/5** | 2/5, 2/5 | 2/5, 5/5 |
+| 7_fehlersuche | good | suggests `items or []`, once a global list | good, once `items or []` | good |
+| 8_en_email | good | good | good | omits "one week late" (both runs) |
+| 9_en_summary | **best** | good, omits rollout | omits battery drawback once | **wrong fact** ("rollout delayed", both runs) |
+| 10_en_rewrite | good | good | good | good |
+
+Ranking on these tasks: German text gpt-oss > IQ4_XS ~ Q3_K_S > Coder; English text gpt-oss > Coder ~ IQ4_XS > Q3_K_S;
+code gpt-oss ~ Coder > the two Instruct files.
+
+| Model | Context | Prefill tok/s | Generation tok/s |
+|---|---|---|---|
+| gpt-oss-20b (reasons before answering) | 64k | 254 | 20.1 |
+| Coder 30B | 32k | 229 | 23.6 |
+| Instruct IQ4_XS | 49k | 250 | 24.3 |
+| Instruct Q3_K_S | 64k | 138 | 29.6 |
+
+Answers: `results/2026-12-18-all4/`.

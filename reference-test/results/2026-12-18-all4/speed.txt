@@ -1,0 +1,5 @@
+AC power: True
+openai/gpt-oss-20b : prefill 254 tok/s, generation 20,1 tok/s, context 65536
+qwen3-coder-30b-a3b-instruct : prefill 229 tok/s, generation 23,6 tok/s, context 32768
+qwen3-30b-a3b-instruct-2507@iq4_xs : prefill 250 tok/s, generation 24,3 tok/s, context 49152
+qwen3-30b-a3b-instruct-2507@q3_k_s : prefill 138 tok/s, generation 29,6 tok/s, context 65536
