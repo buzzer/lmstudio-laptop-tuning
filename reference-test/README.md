@@ -114,3 +114,15 @@ checked).
 With a ~10k-token prompt: Qwen3.6 51 tok/s prefill, Gemma 23 tok/s.
 Load settings: `configs/after/qwen3.6-35b-a3b.json`, `configs/after/gemma-4-26b-a4b-it.json` (32k, batch 2048,
 KV q8_0 on GPU).
+
+## Results: Qwen3.6-35B-A3B text tasks with thinking OFF
+
+`run.ps1 -ReasoningEffort none`, plus four extra repetitions of 3_falle (`trap_extra.md`). Judged by Claude, not blind.
+
+- 3_falle: **6 of 6** answers say the convention does not exist. But several go on to name "likely alternatives"
+  (e.g. a "Hamburg declaration" or "Hamburg guidelines") that look invented and were not verified.
+- Writing (4, 5, 8, 9, 10): good and concise, close to the run with thinking. At temperature 0 both summaries leave
+  out the March rollout.
+- 1_logik, 2_rechnen, 7_fehlersuche: pass.
+- 6_code (the small task in this set): results correct, but the input is modified (2/5 in both runs); with thinking
+  it was 5/5.

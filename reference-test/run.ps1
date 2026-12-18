@@ -10,7 +10,8 @@ param(
   [Parameter(Mandatory)][string[]]$Models,
   [string]$Out = "$PSScriptRoot\results\$(Get-Date -Format yyyy-MM-dd)",
   [switch]$Blind,
-  [int]$MaxTokens = 1500
+  [int]$MaxTokens = 1500,
+  [ValidateSet('', 'none', 'low', 'medium', 'high')][string]$ReasoningEffort = ''   # '' = model default; 'none' = thinking off
 )
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
@@ -34,7 +35,9 @@ for ($i = 0; $i -lt $Models.Count; $i++) {
   $md = foreach ($temp in 0, 0.7) {
     foreach ($task in $tasks) {
       $body = @{ model = $model; temperature = $temp; top_p = 0.8; top_k = 20; max_tokens = $MaxTokens
-                 messages = @(@{ role = 'user'; content = $task.prompt }) } | ConvertTo-Json -Depth 5
+                 messages = @(@{ role = 'user'; content = $task.prompt }) }
+      if ($ReasoningEffort) { $body.reasoning_effort = $ReasoningEffort }
+      $body = $body | ConvertTo-Json -Depth 5
       $r = Invoke-RestMethod http://127.0.0.1:1234/v1/chat/completions -Method Post -ContentType 'application/json; charset=utf-8' -Body $body -TimeoutSec 600
       "### $($task.id) (Temperatur $temp) [$($r.choices[0].finish_reason)]`n`n$($r.choices[0].message.content)`n"
     }
